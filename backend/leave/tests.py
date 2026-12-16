@@ -184,7 +184,7 @@ class RuleTests(Base):
 
     def test_overlaps_are_refused_until_the_first_request_is_gone(self):
         first = self.send("2026-06-08", "2026-06-10").data["id"]
-        self.refused(self.send("2026-06-10", "2026-06-11", "sick"), "start_date", "already have")
+        self.refused(self.send("2026-06-10", "2026-06-11", "sick"), "start_date", "already covers")
         self.act(self.employee, first, "cancel")
         self.assertEqual(self.send("2026-06-10", "2026-06-11").status_code, 201)
 

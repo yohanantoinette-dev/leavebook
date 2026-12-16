@@ -27,7 +27,10 @@ export function Shell({
 
   useEffect(() => {
     if (!session) return;
-    if (!user) router.replace(`/login?next=${encodeURIComponent(path)}`);
+    if (!user) {
+      const query = new URLSearchParams({ next: path, ...(session.expired && { expired: "1" }) });
+      router.replace(`/login?${query}`);
+    }
     else if (!allowed) router.replace(homeFor(user));
   }, [session, user, allowed, router, path]);
 

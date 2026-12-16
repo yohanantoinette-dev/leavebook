@@ -73,8 +73,8 @@ def find_problems(employee, leave_type, start, end):
     ).first()
     if clash:
         return {
-            "start_date": f"You already have a {clash.status} request for "
-            f"{_show(clash.start_date)} to {_show(clash.end_date)}. "
+            "start_date": f"Your {clash.status} request for {_show(clash.start_date)} to "
+            f"{_show(clash.end_date)} already covers some of these days. "
             "Choose other dates or cancel that request first."
         }
 

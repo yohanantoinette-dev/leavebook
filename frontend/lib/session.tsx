@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, ApiError, setSessionLostHandler } from "./api";
 import type { User } from "./types";
 
-type Session = { user: User | null; today: string };
+type Session = { user: User | null; today: string; expired?: boolean };
 type SessionValue = {
   session?: Session; // undefined until the server has answered
   error?: ApiError;
@@ -17,7 +16,6 @@ type SessionValue = {
 const SessionContext = createContext<SessionValue | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const router = useRouter();
   const [session, setSession] = useState<Session>();
   const [error, setError] = useState<ApiError>();
 
@@ -33,11 +31,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     load();
     setSessionLostHandler(() => {
-      const here = window.location.pathname;
-      setSession((old) => (old ? { ...old, user: null } : old));
-      router.replace(`/login?expired=1&next=${encodeURIComponent(here)}`);
+      // Only record it. The Shell does the redirect, so there is never a second one racing it.
+      setSession((old) => (old?.user ? { ...old, user: null, expired: true } : old));
     });
-  }, [load, router]);
+  }, [load]);
 
   const signIn = async (email: string, password: string) =>
     setSession(await api<Session>("/auth/login", { body: { email, password } }));

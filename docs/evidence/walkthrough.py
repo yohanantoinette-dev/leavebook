@@ -283,7 +283,7 @@ with sync_playwright() as playwright:
         ben.wait_for_selector(".outcome")
         sql("delete from django_session")
         ben.evaluate("window.dispatchEvent(new Event('focus'))")
-        ben.wait_for_url("**/login?expired=1*")
+        ben.wait_for_url("**/login?*expired=1*")
         shown = ben.inner_text(".notice")
         sign_in(ben, "ben.okoro", open_page=False)
         ben.wait_for_url(f"**/requests/{first['approved']}")
