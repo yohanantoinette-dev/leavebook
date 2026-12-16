@@ -9,4 +9,4 @@ if [ "$SEED_DEMO_DATA" = "true" ]; then
 fi
 
 # One process with several threads, so the in-memory sign-in limit counts every attempt.
-exec gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 1 --threads 8 --access-logfile -
+exec gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 1 --threads 8 --no-control-socket --access-logfile -
