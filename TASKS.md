@@ -6,11 +6,11 @@ Status values: `planned`, `in progress`, `done`. This file is updated as work mo
 | ID | Task | Outcome | Done when | Depends on | Status |
 |---|---|---|---|---|---|
 | T1 | Plan | Agreed scope, rules and risks | Plan is committed before any code | - | done |
-| T2 | Data model | Users, requests and history stored in PostgreSQL | Migrations run on an empty database, constraints reject bad rows | T1 | planned |
-| T3 | Sign-in and roles | Only signed-in people get in, each role sees its own area | Wrong password, no session and wrong role are all refused by the API | T2 | planned |
-| T4 | Leave rules and API | Request, approve, reject, cancel | Automated tests pass for rules, access and simultaneous actions | T3 | planned |
-| T5 | Sample data | A reviewer can start straight away | Running it twice changes nothing | T4 | planned |
-| T6 | Frontend base and sign-in | Navigation, styles, session handling | Can sign in and out with the keyboard only | T3 | planned |
+| T2 | Data model | Users, requests and history stored in PostgreSQL | Migrations run on an empty database, constraints reject bad rows | T1 | done |
+| T3 | Sign-in and roles | Only signed-in people get in, each role sees its own area | Wrong password, no session and wrong role are all refused by the API | T2 | done |
+| T4 | Leave rules and API | Request, approve, reject, cancel | Automated tests pass for rules, access and simultaneous actions | T3 | done |
+| T5 | Sample data | A reviewer can start straight away | Running it twice changes nothing | T4 | done |
+| T6 | Frontend base and sign-in | Navigation, styles, session handling | Can sign in and out with the keyboard only | T3 | in progress |
 | T7 | Employee screens | Request leave, follow it, cancel it | Every state in the journey has a screen | T4, T6 | planned |
 | T8 | Manager screens | Queue, context, decision | Approve and reject both work and are visible to the employee | T7 | planned |
 | T9 | Unread decisions (branch and pull request) | A returning employee notices a new decision | Marker appears after a decision, disappears once opened, survives sign-out | T8 | planned |
