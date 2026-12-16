@@ -163,19 +163,19 @@ class RuleTests(Base):
 
     def test_pending_days_are_reserved_and_released(self):
         first = self.send("2026-06-08", "2026-06-26").data["id"]  # 15 days
-        self.refused(self.send("2026-07-06", "2026-07-13"), "end_date", "5 available")  # 6 days
+        self.refused(self.send("2026-07-06", "2026-07-15"), "end_date", "7 available")  # 8 days
         self.act(self.manager, first, "reject", note="Too long")
-        self.assertEqual(rules.balance(self.employee, 2026)["available"], 20)
-        self.assertEqual(self.send("2026-07-06", "2026-07-13").status_code, 201)
+        self.assertEqual(rules.balance(self.employee, 2026)["available"], 22)
+        self.assertEqual(self.send("2026-07-06", "2026-07-15").status_code, 201)
 
     def test_exactly_the_remaining_balance_is_allowed(self):
-        self.assertEqual(self.send("2026-06-01", "2026-06-26").status_code, 201)  # 20 days
+        self.assertEqual(self.send("2026-06-01", "2026-06-30").status_code, 201)  # 22 days
         self.assertEqual(rules.balance(self.employee, 2026)["available"], 0)
 
     def test_sick_and_unpaid_leave_do_not_use_annual_leave(self):
         self.send("2026-06-08", "2026-06-12", "sick")
         self.send("2026-06-15", "2026-07-31", "unpaid")
-        self.assertEqual(rules.balance(self.employee, 2026)["available"], 20)
+        self.assertEqual(rules.balance(self.employee, 2026)["available"], 22)
 
     def test_a_request_over_new_year_uses_both_years(self):
         self.send("2026-12-28", "2027-01-05")  # Mon-Thu, then Fri, Mon, Tue
@@ -193,7 +193,7 @@ class RuleTests(Base):
         query = {"leave_type": "annual", "start_date": "2026-06-05", "end_date": "2026-06-09"}
         data = client.get(f"{URL}/preview", query).data
         self.assertEqual(data["working_days"], 3)
-        self.assertEqual(data["years"], [{"year": 2026, "days": 3, "remaining": 17}])
+        self.assertEqual(data["years"], [{"year": 2026, "days": 3, "remaining": 19}])
         bad = client.get(f"{URL}/preview", {**query, "end_date": "2026-06-04"}).data
         self.assertIn("end_date", bad["problems"])
         self.assertEqual(LeaveRequest.objects.count(), 0)
@@ -233,7 +233,7 @@ class DecisionTests(Base):
         with patch("django.utils.timezone.localdate", return_value=date(2026, 6, 8)):
             self.assertEqual(self.act(self.employee, self.pk, "cancel").status_code, 409)
         self.assertEqual(self.act(self.employee, self.pk, "cancel").status_code, 200)
-        self.assertEqual(rules.balance(self.employee, 2026)["available"], 20)
+        self.assertEqual(rules.balance(self.employee, 2026)["available"], 22)
 
     def test_manager_sees_balance_and_who_else_is_away(self):
         self.send("2026-06-09", "2026-06-12", user=self.teammate)

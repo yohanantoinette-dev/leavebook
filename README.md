@@ -99,7 +99,7 @@ These rules are proposals for this exercise. All of them are enforced by the bac
 | Rule | Detail |
 |---|---|
 | Working days | Monday to Friday, both ends included. A request with no working day is refused |
-| Allowance | 20 days of annual leave per calendar year. A request over New Year is split between both years |
+| Allowance | 22 days of annual leave per calendar year. A request over New Year is split between both years |
 | Holding days | Pending and approved annual leave both count. Rejecting or cancelling gives the days back |
 | Sick and unpaid leave | Never use annual leave, but still need a decision |
 | Dates | Annual and unpaid leave start today or later. Sick leave can start up to 30 days ago. All end by 31 December next year |
@@ -230,6 +230,7 @@ Next.js frontend, Django REST Framework API, PostgreSQL, Docker Compose.
 | Q1 to Q9 | All kept |
 | Cross-year requests were not considered | Found while writing the balance rule. Days are now counted per year (D6) |
 | Nothing said about how far ahead or back | Added limits: end of next year, 30 days back for sick leave |
+| 20 days of annual leave | Raised to 22, the standard entitlement in Mauritius (20 days plus 2 additional days). A migration moves existing accounts from 20 to 22 and leaves other amounts alone |
 | T9 on a branch | Kept last so that the core workflow was complete and tested without it |
 
 ## 7. Decision log
@@ -267,11 +268,11 @@ Final result: 18 of 18 passed.
 | Q1 | Wrong password | Amelia's email, password `wrong` | Stays on sign-in with a clear message that does not say which part is wrong | "That email and password do not match." | Pass |
 | Q2 | Signed out, opens a link, no mouse | Open `/requests/new`, sign in with the keyboard only | Arrives on the linked page | Returned to `/requests/new` | Pass |
 | Q3 | Empty form | Press send | Both dates flagged, first one focused | "Choose the first day." "Choose the last day.", focus on first | Pass |
-| Q4 | Dates that break a rule, Amelia has approved leave 18 to 22 January | End before start; a weekend; 19 January; 22 February to 29 March | A specific message each time, nothing saved | Four messages, [26 days asked, 15 available](docs/evidence/q4-not-enough-balance.png). Row count unchanged | Pass |
-| Q5 | Request across New Year | Annual leave, 28 December to 5 January | 4 days from this year, 3 from next | ["7 working days. 4 from 2026, which leaves 16. 3 from 2027, which leaves 12."](docs/evidence/q5-request-form.png) Row is `pending` | Pass |
+| Q4 | Dates that break a rule, Amelia has approved leave 18 to 22 January | End before start; a weekend; 19 January; 22 February to 29 March | A specific message each time, nothing saved | Four messages, [26 days asked, 17 available](docs/evidence/q4-not-enough-balance.png). Row count unchanged | Pass |
+| Q5 | Request across New Year | Annual leave, 28 December to 5 January | 4 days from this year, 3 from next | ["7 working days. 4 from 2026, which leaves 18. 3 from 2027, which leaves 14."](docs/evidence/q5-request-form.png) Row is `pending` | Pass |
 | Q6 | Who sees the request from Q5 | Priya and Daniel open their queue, Daniel opens the address directly | Only Priya sees it | [In Priya's queue](docs/evidence/q6-manager-queue.png). Daniel gets "Request not found" | Pass |
 | Q7 | Reject without a reason | Priya presses reject with an empty note | Refused, still pending | "Give a reason so Amelia knows why." Row is `pending` | Pass |
-| Q8 | **Full journey, rejection** | Priya rejects with a note. Amelia signs out, signs in and opens the request | Outcome, person, note. Days returned | [All shown](docs/evidence/q8-employee-sees-rejection.png). Event row `rejected` with the note. 20 days available again | Pass |
+| Q8 | **Full journey, rejection** | Priya rejects with a note. Amelia signs out, signs in and opens the request | Outcome, person, note. Days returned | [All shown](docs/evidence/q8-employee-sees-rejection.png). Event row `rejected` with the note. 22 days available again | Pass |
 | Q9 | **Full journey, approval** with a clash | Priya opens Ben's request for 20 to 25 January and approves. Ben opens it | Priya is told Amelia is away. Ben sees the approval and nothing about Amelia | [Clash shown](docs/evidence/q9-manager-decides.png). Row is `approved` | Pass |
 | Q10 | Two tabs decide differently | Approve in one tab, reject from the other | The second changes nothing | 409 "This request was already approved by Priya Nair. Nothing was changed." | Pass |
 | Q11 | Cancelling | Ben cancels one pending and one approved future request | Both cancelled, Priya sees who did it | As expected, both rows `cancelled` | Pass |
