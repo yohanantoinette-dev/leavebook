@@ -284,7 +284,7 @@ Final result: 19 of 19 passed.
 | Q15 | Page for the other role | Priya opens the form, Ben opens the queue | Sent to their own start page | As expected | Pass |
 | Q16 | Session ends while working | Delete all sessions in the database, return to the tab | Told why, then back to the same page | "Your session ended. Sign in to carry on.", then the same request | Pass |
 | Q17 | Backend stopped | Stop it, open the page, start it, press Try again | Readable message, recovery without reloading | As expected | Pass |
-| Q18 | Restart | `docker compose down`, then `up` | Same rows, samples not duplicated | 11 rows, last id 17 before and after | Pass |
+| Q18 | Restart | `docker compose down`, then `up` | Same rows, samples not duplicated | 12 rows, last id 18 before and after | Pass |
 | Q21 | **A returning employee notices a decision** | Priya approves while Ben is away. Ben signs in again, opens it, goes back | "New" label until opened | [Label shown](docs/evidence/q21-new-decision.png), gone after opening. Row marked as read | Pass |
 | Q19 | Firefox, Safari, screen reader | | | | Not tested |
 | Q20 | Official Docker Hub images | Section 2 | | | Not tested |
