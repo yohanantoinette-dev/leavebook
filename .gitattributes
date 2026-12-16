@@ -1,0 +1,3 @@
+# Windows Git may otherwise turn line endings into CRLF, which breaks start.sh inside the container.
+* text=auto eol=lf
+*.png binary
