@@ -30,6 +30,7 @@ export function RequestList({
                   <Link href={`/requests/${item.id}`}>
                     {showEmployee ? `${item.employee.name}, ${dates}` : dates}
                   </Link>
+                  {item.unread && <span className="new">New</span>}
                   <p>{typeLabel[item.leave_type]}, {countDays(item.working_days)}</p>
                 </div>
                 <div className="latest">
