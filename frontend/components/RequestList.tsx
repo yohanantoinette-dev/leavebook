@@ -35,7 +35,7 @@ export function RequestList({
                 <div className="latest">
                   <StatusBadge status={item.status} />
                   <p>
-                    {last.action === "submitted" ? "Sent" : `By ${last.actor.name}`}{" "}
+                    {last.action === "submitted" ? "Sent" : `By ${last.actor.name} on`}{" "}
                     {showMoment(last.created_at)}
                   </p>
                   {last.note && <p className="note">{last.note}</p>}

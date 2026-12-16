@@ -11,11 +11,11 @@ Status values: `planned`, `in progress`, `done`. This file is updated as work mo
 | T4 | Leave rules and API | Request, approve, reject, cancel | Automated tests pass for rules, access and simultaneous actions | T3 | done |
 | T5 | Sample data | A reviewer can start straight away | Running it twice changes nothing | T4 | done |
 | T6 | Frontend base and sign-in | Navigation, styles, session handling | Can sign in and out with the keyboard only | T3 | done |
-| T7 | Employee screens | Request leave, follow it, cancel it | Every state in the journey has a screen | T4, T6 | in progress |
-| T8 | Manager screens | Queue, context, decision | Approve and reject both work and are visible to the employee | T7 | in progress |
+| T7 | Employee screens | Request leave, follow it, cancel it | Every state in the journey has a screen | T4, T6 | done |
+| T8 | Manager screens | Queue, context, decision | Approve and reject both work and are visible to the employee | T7 | done |
 | T9 | Unread decisions (branch and pull request) | A returning employee notices a new decision | Marker appears after a decision, disappears once opened, survives sign-out | T8 | planned |
-| T10 | Docker | One command starts everything | Works from a clean clone, data survives a restart | T5, T8 | planned |
-| T11 | QA | Executed scenarios with evidence | Table filled in, defects fixed and retested | T10 | planned |
+| T10 | Docker | One command starts everything | Works from a clean clone, data survives a restart | T5, T8 | done |
+| T11 | QA | Executed scenarios with evidence | Table filled in, defects fixed and retested | T10 | in progress |
 | T12 | Handover | README lets a reviewer run it unaided | Every instruction followed from a clean clone | T11 | planned |
 
 ## Ideas

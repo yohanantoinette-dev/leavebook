@@ -18,7 +18,9 @@ export const statusLabel: Record<Status, string> = {
 export const parseDay = (day: string) => new Date(`${day}T00:00:00Z`);
 
 const print = (day: string, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options }).format(parseDay(day));
+  new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options })
+    .format(parseDay(day))
+    .replace(",", "");
 
 export const showDay = (day: string) =>
   print(day, { weekday: "short", day: "numeric", month: "short", year: "numeric" });

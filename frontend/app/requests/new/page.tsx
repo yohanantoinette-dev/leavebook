@@ -126,11 +126,9 @@ function RequestForm({ user }: { user: User }) {
         {ready ? (
           <>
             <p>
-              <strong>{countDays(preview.working_days!)}</strong>
-              {preview.years.map((year) => (
-                <span key={year.year}>
-                  {preview.years.length > 1 ? ` ${year.days} in ${year.year},` : ","} leaving {year.remaining} of your {year.year} annual leave.
-                </span>
+              <strong>{countDays(preview.working_days!)}.</strong>
+              {preview.years.map(({ year, days, remaining }) => (
+                <span key={year}> {days} from {year}, which leaves {remaining}.</span>
               ))}
             </p>
             <Planner start={start} end={end} rows={[{ key: "me", name: "You", start, end, tone: "draft" }]} />
