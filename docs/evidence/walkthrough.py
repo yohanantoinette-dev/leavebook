@@ -296,7 +296,7 @@ with sync_playwright() as playwright:
         expect(ben.locator(".notice.bad")).to_be_visible(timeout=40000)
         shown = ben.inner_text(".notice.bad p")
         compose("up", "-d", "--wait", "backend")
-        ben.click("text=Try again")
+        ben.get_by_role("button", name="Try again").click()
         expect(ben.locator(".balance").first).to_be_visible()
         return f"{shown} 'Try again' then works"
 

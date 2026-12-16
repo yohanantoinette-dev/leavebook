@@ -75,10 +75,7 @@ def _decision_context(leave_request):
 
 
 def _session(user):
-    signed_in = user.is_authenticated
-    return Response(
-        {"user": MeSerializer(user).data if signed_in else None, "today": timezone.localdate()}
-    )
+    return Response({"user": MeSerializer(user).data if user.is_authenticated else None})
 
 
 @api_view(["GET"])

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { api, ApiError, setSessionLostHandler } from "./api";
 import type { User } from "./types";
 
-type Session = { user: User | null; today: string; expired?: boolean };
+type Session = { user: User | null; expired?: boolean };
 type SessionValue = {
   session?: Session; // undefined until the server has answered
   error?: ApiError;

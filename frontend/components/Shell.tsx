@@ -16,7 +16,7 @@ export function Shell({
 }: {
   title: string;
   role?: User["role"];
-  children: (user: User, today: string) => ReactNode;
+  children: (user: User) => ReactNode;
 }) {
   const { session, error, retry, signOut } = useSession();
   const [signOutError, setSignOutError] = useState("");
@@ -70,7 +70,7 @@ export function Shell({
       </header>
       <main className="page" id="content">
         {signOutError && <ErrorBox message={signOutError} />}
-        {children(user, session.today)}
+        {children(user)}
       </main>
     </>
   );
