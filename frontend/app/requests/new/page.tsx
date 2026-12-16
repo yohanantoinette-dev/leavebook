@@ -12,7 +12,6 @@ import type { LeaveRequest, LeaveType, Preview, User } from "@/lib/types";
 const hints: Record<LeaveType, string> = {
   annual: "Uses your yearly allowance. The days are held while you wait for a decision.",
   sick: "Does not use annual leave. Can start up to 30 days ago.",
-  unpaid: "Does not use annual leave.",
 };
 
 function RequestForm({ user }: { user: User }) {

@@ -149,9 +149,9 @@ class RuleTests(Base):
         self.refused(self.send("2026-06-09", "2026-06-08"), "end_date", "on or after")
         self.refused(self.send("2026-06-06", "2026-06-07"), "start_date", "weekend")
         self.refused(self.send("2026-05-29", "2026-06-02"), "start_date", "Only sick leave")
-        self.refused(self.send("2027-12-31", "2028-01-03", "unpaid"), "end_date", "31 Dec 2027")
+        self.refused(self.send("2027-12-31", "2028-01-03"), "end_date", "31 Dec 2027")
         self.refused(self.send("2026-02-30", "2026-03-01"), "start_date", "wrong format")
-        self.assertEqual(self.send("2026-06-08", "2026-06-08", "party").status_code, 400)
+        self.refused(self.send("2026-06-08", "2026-06-08", "unpaid"), "leave_type", "not a valid choice")
         self.assertEqual(LeaveRequest.objects.count(), 0)
 
     def test_leave_can_start_today(self):
@@ -172,9 +172,8 @@ class RuleTests(Base):
         self.assertEqual(self.send("2026-06-01", "2026-06-30").status_code, 201)  # 22 days
         self.assertEqual(rules.balance(self.employee, 2026)["available"], 0)
 
-    def test_sick_and_unpaid_leave_do_not_use_annual_leave(self):
+    def test_sick_leave_does_not_use_annual_leave(self):
         self.send("2026-06-08", "2026-06-12", "sick")
-        self.send("2026-06-15", "2026-07-31", "unpaid")
         self.assertEqual(rules.balance(self.employee, 2026)["available"], 22)
 
     def test_a_request_over_new_year_uses_both_years(self):

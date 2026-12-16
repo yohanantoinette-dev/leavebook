@@ -77,7 +77,7 @@ class Command(BaseCommand):
         add(amelia, "annual", 4, 0, 4, "Family visit", 12, "approved", "Enjoy the break.")
         add(amelia, "annual", 2, 3, 4, "Long weekend", 9, "rejected",
             "The quarterly release is that week. Any week after it is fine.")
-        add(amelia, "unpaid", 8, 0, 1, "Moving house", 2)
+        add(amelia, "annual", 8, 0, 1, "Moving house", 2)
         add(ben, "annual", 4, 2, 7, "Hiking trip", 3)
         add(ben, "sick", -2, 1, 2, "", 8, "approved")
         add(chloe, "annual", 3, 0, 2, "Wedding", 1)

@@ -48,7 +48,6 @@ class LeaveRequest(models.Model):
     class Type(models.TextChoices):
         ANNUAL = "annual"
         SICK = "sick"
-        UNPAID = "unpaid"
 
     class Status(models.TextChoices):
         PENDING = "pending"

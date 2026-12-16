@@ -3,7 +3,6 @@ import type { LeaveType, Status } from "./types";
 export const typeLabel: Record<LeaveType, string> = {
   annual: "Annual leave",
   sick: "Sick leave",
-  unpaid: "Unpaid leave",
 };
 
 export const statusLabel: Record<Status, string> = {

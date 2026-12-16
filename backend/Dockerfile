@@ -6,8 +6,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
 RUN useradd --system --no-create-home app
+# The app user must own the files. Copied files keep the permissions they have on your
+# computer, and some computers let only the owner read them.
+COPY --chown=app . .
 USER app
 
 EXPOSE 8000

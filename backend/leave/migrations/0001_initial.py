@@ -77,7 +77,6 @@ class Migration(migrations.Migration):
                         choices=[
                             ("annual", "Annual"),
                             ("sick", "Sick"),
-                            ("unpaid", "Unpaid"),
                         ],
                         max_length=10,
                     ),

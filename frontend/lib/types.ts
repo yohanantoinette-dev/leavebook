@@ -4,7 +4,7 @@ export type User = Person & {
   role: "employee" | "manager";
   manager: Person | null;
 };
-export type LeaveType = "annual" | "sick" | "unpaid";
+export type LeaveType = "annual" | "sick";
 export type Status = "pending" | "approved" | "rejected" | "cancelled";
 
 export type HistoryEvent = {

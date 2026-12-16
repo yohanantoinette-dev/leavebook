@@ -237,9 +237,9 @@ with sync_playwright() as playwright:
     def _():
         last_friday = day(-2, 4)
         pk = send(amelia, last_friday, last_friday, "sick")
-        dates(amelia, last_friday, last_friday, "unpaid")
+        dates(amelia, last_friday, last_friday, "annual")
         expect(amelia.locator(".field-error")).to_contain_text("Only sick leave")
-        return f"request {pk} saved, the same date as unpaid leave is refused"
+        return f"request {pk} saved, the same date as annual leave is refused"
 
     @scenario("Q13 double click on send")
     def _():
