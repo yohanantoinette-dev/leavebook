@@ -25,7 +25,7 @@ class User(AbstractBaseUser):
     manager = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.PROTECT, related_name="reports"
     )
-    annual_allowance = models.PositiveSmallIntegerField(default=20)
+    annual_allowance = models.PositiveSmallIntegerField(default=22)
     is_active = models.BooleanField(default=True)
 
     objects = UserManager()

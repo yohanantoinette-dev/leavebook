@@ -188,9 +188,9 @@ with sync_playwright() as playwright:
         expect(amelia.locator(".history")).to_contain_text("We need cover that week")
         shot(amelia, "q8-employee-sees-rejection")
         _, balances = call(amelia, "GET", "/balance")
-        assert balances[0]["available"] == 20
+        assert balances[0]["available"] == 22
         row = sql(f"select action, note from leave_requestevent where request_id={first['pk']} order by id desc limit 1")
-        return f"Database: {row}. Balance back to 20"
+        return f"Database: {row}. Balance back to 22"
 
     @scenario("Q9 approve with a team clash visible")
     def _():
