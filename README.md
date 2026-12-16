@@ -116,8 +116,7 @@ These rules are proposals for this exercise. All of them are enforced by the bac
 
 404 is used instead of 403 for other people's requests, so the answer does not confirm that they exist.
 
-**Assumptions:** those in section 5, plus: people have a desktop browser, and the first names in the
-sample data are enough to tell colleagues apart.
+**Assumptions:** those in section 5, plus: people use a desktop browser.
 
 ## 4. How it is built
 
