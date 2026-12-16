@@ -81,7 +81,7 @@ this `compose.yaml`. Docker Hub was not reachable on that machine, so `python:3.
 | 3 | Sends it: saved as pending, days are held | Request appears in the queue, longest waiting first |
 | 4 | Can cancel | Opens it: reason, balance, who else in the team is away |
 | 5 | | Approves, or rejects with a reason |
-| 6 | Returns and sees the outcome, who, when and the note | Sees it under decided requests |
+| 6 | Returns, is told there is a new decision, and sees the outcome, who, when and the note | Sees it under decided requests |
 
 A request is always in one state:
 
@@ -152,6 +152,7 @@ Browser --> frontend (Next.js, port 3000) --/api/*--> backend (Django, port 8000
 | `GET /api/leave-requests/<id>` | Both | One request with its history |
 | `POST /api/leave-requests/<id>/approve`, `/reject` | Manager | Decide |
 | `POST /api/leave-requests/<id>/cancel` | Employee | Cancel |
+| `POST /api/leave-requests/<id>/read` | Employee | Mark the decision as read |
 
 ## 5. Initial plan (written before coding)
 
@@ -230,7 +231,7 @@ Next.js frontend, Django REST Framework API, PostgreSQL, Docker Compose.
 | Q1 to Q9 | All kept |
 | Cross-year requests were not considered | Found while writing the balance rule. Days are now counted per year (D6) |
 | Nothing said about how far ahead or back | Added limits: end of next year, 30 days back for sick leave |
-| T9 on a branch | Kept last so that the core workflow was complete and tested without it |
+| T9 on a branch | Kept last so that the core workflow was complete and tested without it. All scenarios were run again on the branch |
 
 ## 7. Decision log
 
@@ -253,12 +254,14 @@ Next.js frontend, Django REST Framework API, PostgreSQL, Docker Compose.
 | D15 | Sign-in attempts limited to 10 a minute per email | Per IP address would count everyone together behind the frontend | Guessing is slow. Someone could block an account for a minute | Tests |
 | D16 | Manager accounts cannot request leave | Needs an answer to who approves a manager | A real gap, see section 10 | Q14 |
 
+| D17 | A new decision is marked until the employee opens it, through its own call | Marking it while loading the page would let a background refresh clear it unseen | People notice an answer without remembering to look | Q21, tests |
+
 ## 8. QA record
 
 Run on 16 December 2026 in Chromium against the Docker containers, from a clean clone, starting from the
 sample data. The steps were carried out by a script that operates the real screens, calls the API directly and reads
 the database: [walkthrough.py](docs/evidence/walkthrough.py).
-Final result: 18 of 18 passed.
+Final result: 19 of 19 passed.
 
 > **TO FILL before submitting:** which scenarios you repeated by hand, the date and what you saw.
 
@@ -282,10 +285,11 @@ Final result: 18 of 18 passed.
 | Q16 | Session ends while working | Delete all sessions in the database, return to the tab | Told why, then back to the same page | "Your session ended. Sign in to carry on.", then the same request | Pass |
 | Q17 | Backend stopped | Stop it, open the page, start it, press Try again | Readable message, recovery without reloading | As expected | Pass |
 | Q18 | Restart | `docker compose down`, then `up` | Same rows, samples not duplicated | 11 rows, last id 17 before and after | Pass |
+| Q21 | **A returning employee notices a decision** | Priya approves while Ben is away. Ben signs in again, opens it, goes back | "New" label until opened | [Label shown](docs/evidence/q21-new-decision.png), gone after opening. Row marked as read | Pass |
 | Q19 | Firefox, Safari, screen reader | | | | Not tested |
 | Q20 | Official Docker Hub images | Section 2 | | | Not tested |
 
-**Automated tests:** 33 pass, in the container and outside. Three of them start real simultaneous threads. To be
+**Automated tests:** 35 pass, in the container and outside. Three of them start real simultaneous threads. To be
 sure these tests prove something, the row locks were removed on purpose: all three failed. With the locks
 back, they pass.
 
