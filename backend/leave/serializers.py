@@ -35,12 +35,14 @@ class LeaveRequestSerializer(serializers.ModelSerializer):
     working_days = serializers.SerializerMethodField()
     can_cancel = serializers.SerializerMethodField()
     can_decide = serializers.SerializerMethodField()
+    unread = serializers.SerializerMethodField()
 
     class Meta:
         model = LeaveRequest
         fields = [
             "id", "employee", "leave_type", "start_date", "end_date", "working_days",
             "reason", "status", "created_at", "history", "can_cancel", "can_decide",
+            "unread",
         ]
 
     def get_working_days(self, obj):
@@ -54,6 +56,9 @@ class LeaveRequestSerializer(serializers.ModelSerializer):
             self.context["user"].pk == obj.employee.manager_id
             and obj.status == LeaveRequest.Status.PENDING
         )
+
+    def get_unread(self, obj):
+        return self.context["user"].pk == obj.employee_id and obj.decision_unread
 
 
 class LoginInput(serializers.Serializer):

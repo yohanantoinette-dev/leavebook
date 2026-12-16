@@ -188,6 +188,15 @@ def cancel_view(request, pk):
     return _show(request.user, pk)
 
 
+@api_view(["POST"])
+@permission_classes([IsEmployee])
+def read_view(request, pk):
+    """A separate call, because loading a page (GET) should never change data."""
+    get_object_or_404(_visible_to(request.user), pk=pk)
+    LeaveRequest.objects.filter(pk=pk).update(decision_unread=False)
+    return Response(status=204)
+
+
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def health_view(request):

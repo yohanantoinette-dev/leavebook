@@ -66,6 +66,8 @@ class LeaveRequest(models.Model):
     reason = models.CharField(max_length=500, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     created_at = models.DateTimeField()
+    # True from the moment a manager decides until the employee opens the request.
+    decision_unread = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-created_at", "-id"]

@@ -64,6 +64,7 @@ class Command(BaseCommand):
             item = LeaveRequest.objects.create(
                 employee=employee, leave_type=kind, start_date=start, end_date=end,
                 reason=reason, status=outcome or "pending", created_at=sent,
+                decision_unread=outcome == "rejected",
             )
             RequestEvent.objects.create(
                 request=item, actor=employee, action="submitted", created_at=sent
