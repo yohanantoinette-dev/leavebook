@@ -98,6 +98,7 @@ legend { margin-bottom: 0.5rem; }
 .requests li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .requests li:last-child { padding-bottom: 0; }
 .requests a { font-weight: 600; }
+.new { margin-left: 0.5rem; padding: 0.125rem 0.5rem; border-radius: 3px; background: var(--cobalt); color: #fff; font-size: 0.9375rem; font-weight: 600; }
 .latest { display: grid; gap: 0.25rem; justify-items: start; }
 .latest p, .requests p { color: var(--soft); }
 .note { padding-left: 0.75rem; border-left: 3px solid var(--line); overflow-wrap: anywhere; }

@@ -33,9 +33,16 @@ function MyLeave() {
 
   const waiting = requests.data.filter((item) => item.status === "pending");
   const closed = requests.data.filter((item) => item.status !== "pending");
+  const unread = closed.filter((item) => item.unread).length;
   return (
     <>
       {error && <ErrorBox message={`This may be out of date. ${error.message}`} onRetry={retry} />}
+      {unread > 0 && (
+        <p className="notice" role="status">
+          {unread === 1 ? "There is 1 new decision" : `There are ${unread} new decisions`} on your requests. Look for the
+          New label below.
+        </p>
+      )}
       <section className="sheet" aria-labelledby="balance">
         <h2 id="balance">Annual leave</h2>
         <div className="balances">

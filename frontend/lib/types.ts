@@ -36,6 +36,7 @@ export type LeaveRequest = {
   history: HistoryEvent[];
   can_cancel: boolean;
   can_decide: boolean;
+  unread: boolean; // a decision the employee has not opened yet
   // Only sent to the employee's manager.
   balances?: Balance[];
   team_away?: { id: number; name: string; start_date: string; end_date: string; status: Status }[];

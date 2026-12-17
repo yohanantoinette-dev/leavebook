@@ -241,6 +241,25 @@ class DecisionTests(Base):
         self.assertEqual(data["balances"][0]["pending"], 2)
         self.assertEqual([item["name"] for item in data["team_away"]], ["Tom"])
 
+    def test_decision_is_unread_until_the_employee_opens_it(self):
+        def unread(user):
+            return self.client_for(user).get(f"{URL}/{self.pk}").data["unread"]
+
+        self.assertFalse(unread(self.employee))
+        self.act(self.manager, self.pk, "approve")
+        self.assertTrue(unread(self.employee))
+        self.assertFalse(unread(self.manager))
+        self.assertEqual(self.act(self.manager, self.pk, "read").status_code, 403)
+        self.assertEqual(self.act(self.teammate, self.pk, "read").status_code, 404)
+        self.assertTrue(unread(self.employee))
+        self.assertEqual(self.act(self.employee, self.pk, "read").status_code, 204)
+        self.assertFalse(unread(self.employee))
+
+    def test_cancelling_clears_the_unread_marker(self):
+        self.act(self.manager, self.pk, "approve")
+        self.act(self.employee, self.pk, "cancel")
+        self.assertFalse(LeaveRequest.objects.get().decision_unread)
+
     def test_queue_shows_the_longest_waiting_first(self):
         second = self.send("2026-07-06", "2026-07-06").data["id"]
         queue = self.client_for(self.manager).get(URL, {"status": "pending"}).data

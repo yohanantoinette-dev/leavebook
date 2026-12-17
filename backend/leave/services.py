@@ -48,7 +48,8 @@ def decide(pk, manager, status, note=""):
     if status == LeaveRequest.Status.REJECTED and not note:
         raise ValidationError({"note": ["Give a reason so the employee knows why."]})
     leave_request.status = status
-    leave_request.save(update_fields=["status"])
+    leave_request.decision_unread = True
+    leave_request.save(update_fields=["status", "decision_unread"])
     _record(leave_request, manager, status, note)
     return leave_request
 
@@ -61,7 +62,8 @@ def cancel(pk, employee):
             raise Conflict("This leave has already started, so it can no longer be cancelled here.")
         raise Conflict(_already(leave_request))
     leave_request.status = LeaveRequest.Status.CANCELLED
-    leave_request.save(update_fields=["status"])
+    leave_request.decision_unread = False
+    leave_request.save(update_fields=["status", "decision_unread"])
     _record(leave_request, employee, RequestEvent.Action.CANCELLED)
     return leave_request
 

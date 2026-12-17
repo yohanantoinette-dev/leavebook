@@ -277,6 +277,25 @@ with sync_playwright() as playwright:
         ben.wait_for_url("**/requests")
         return "each is sent to their own start page"
 
+    @scenario("Q21 a returning employee notices a decision")
+    def _():
+        pk = send(ben, day(13), day(13))
+        decide(priya, pk, "Approve")
+        expect(priya.locator(".notice.good")).to_be_visible()
+        ben.click("text=Sign out")
+        ben.wait_for_url("**/login")
+        sign_in(ben, "ben.okoro")
+        row = ben.locator("li", has=ben.locator(f"a[href='/requests/{pk}']"))
+        expect(row.locator(".new")).to_be_visible()
+        shot(ben, "q21-new-decision")
+        with ben.expect_response("**/read"):
+            row.locator("a").click()
+        ben.click("text=Back to my leave")
+        expect(row).to_be_visible()
+        expect(row.locator(".new")).to_have_count(0)
+        assert sql(f"select decision_unread from leave_leaverequest where id={pk}") == "f"
+        return "Marker shown after signing in again, gone after opening. Database: read"
+
     @scenario("Q16 session ends while working")
     def _():
         ben.goto(f"{APP}/requests/{first['approved']}")

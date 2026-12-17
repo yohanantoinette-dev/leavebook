@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { Planner } from "@/components/Planner";
 import { Shell } from "@/components/Shell";
 import { ConfirmButton, ErrorBox, Loading, StatusBadge } from "@/components/ui";
@@ -37,6 +37,12 @@ function Details({ id, sent, user }: { id: string; sent: boolean; user: User }) 
   const [noteError, setNoteError] = useState("");
   const [failure, setFailure] = useState("");
   const [done, setDone] = useState(sent ? "Request sent." : "");
+
+  // Opening the request counts as reading the decision. If this fails the marker simply stays.
+  const unread = item?.unread;
+  useEffect(() => {
+    if (unread) api(`/leave-requests/${id}/read`, { body: {} }).catch(() => {});
+  }, [unread, id]);
 
   if (!item) {
     if (error?.status === 404)
