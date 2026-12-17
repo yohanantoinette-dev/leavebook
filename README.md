@@ -63,14 +63,17 @@ the first start, the existing database keeps its old password, so reset it with 
 | State | What |
 |---|---|
 | Working and verified | Sign-in, requests, approval, rejection, cancelling, history, balances, access rules, simultaneous actions, data kept over restarts (section 8) |
-| Not verified | Building from the official Docker Hub images, see below. Browsers other than Chromium. Screen readers. Windows |
+| Not verified | Browsers other than Chromium. Screen readers. Windows |
 | Not built | Everything marked as an idea in [TASKS.md](TASKS.md) and listed in section 10 |
 
-**Docker, exactly what was checked:** the QA in section 8 ran from a clean clone with these Dockerfiles and
+**Docker, exactly what was checked:** the scripted QA in section 8 ran from a clean clone with these Dockerfiles and
 this `compose.yaml`. Docker Hub was not reachable on that machine, so `python:3.13-slim`, `node:22-slim` and
 `postgres:16-alpine` were replaced by local stand-ins with Python 3.13, Node 22 and PostgreSQL 16.
 
-> **TO FILL before submitting:** result, date and operating system of a run with the official images.
+With the official images, I built and started the app on a MacBook Pro (Apple silicon) with Docker Desktop on 17 December
+2026. All services started and I used the app in the browser. The first try on this Mac failed, see section 9.
+
+> **TO FILL before submitting:** macOS version, and the result of a run from a fresh clone.
 
 ## 3. Journey and rules
 
@@ -265,7 +268,13 @@ sample data. The steps were carried out by a script that operates the real scree
 the database: [walkthrough.py](docs/evidence/walkthrough.py).
 Final result: 19 of 19 passed.
 
-> **TO FILL before submitting:** which scenarios you repeated by hand, the date and what you saw.
+**Repeated by hand** on my Mac, against the official images:
+
+| # | Date | What I saw |
+|---|---|---|
+| Q21 | 17 December 2026 | As Ben I sent a request, as Priya I approved it. The "New" label was there when Ben signed in again and gone after opening the request |
+
+> **TO FILL before submitting:** the other scenarios repeated by hand.
 
 | # | Scenario and starting point | Steps and test data | Expected | Actual | Result |
 |---|---|---|---|---|---|
@@ -289,7 +298,7 @@ Final result: 19 of 19 passed.
 | Q18 | Restart | `docker compose down`, then `up` | Same rows, samples not duplicated | 12 rows, last id 18 before and after | Pass |
 | Q21 | **A returning employee notices a decision** | Priya approves while Ben is away. Ben signs in again, opens it, goes back | "New" label until opened | [Label shown](docs/evidence/q21-new-decision.png), gone after opening. Row marked as read | Pass |
 | Q19 | Firefox, Safari, screen reader | | | | Not tested |
-| Q20 | Official Docker Hub images | Section 2 | | | Not tested |
+| Q20 | Official Docker Hub images, on a Mac | `docker compose up --build --wait` | All services healthy, app usable | As expected after the fix in section 9 | Pass |
 
 **Automated tests:** 35 pass, in the container and outside. Three of them start real simultaneous threads. To be
 sure these tests prove something, the row locks were removed on purpose: all three failed. With the locks
@@ -328,7 +337,8 @@ After the last fix, every scenario was run again, not only the failed ones.
 The board is [TASKS.md](TASKS.md). It was created before any code and updated during the work, so its
 [commit history](../../commits/main/TASKS.md) shows the dated progress. Ideas that were not built are marked there.
 
-> **TO FILL before submitting:** link to the merged pull request for T9.
+Task T9 was built on a branch, reviewed and merged in
+[pull request #1](https://github.com/yohanantoinette-dev/leavebook/pull/1).
 
 ## 12. Effort and AI
 
@@ -337,4 +347,4 @@ The board is [TASKS.md](TASKS.md). It was created before any code and updated du
 | Time spent | **TO FILL:** your approximate hours, for example setup, review, testing, changes |
 | Tool | Claude (Anthropic) |
 | What it did | Drafted the plan and rules, wrote the code, tests and this README, and ran the QA in section 8 on 16 December 2026. The commits dated 16 December 2026 contain its work, committed under my name |
-| What I checked and changed | **TO FILL** |
+| What I checked and changed | Ran the app on my own computer and found that the backend did not start there (section 9). Raised annual leave from 20 to 22 days and removed unpaid leave (section 6). Opened and merged pull request #1 and tested its result by hand (Q21). **TO FILL:** anything else |
