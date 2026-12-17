@@ -20,8 +20,8 @@ approves or rejects it, and the employee can come back later and see what was de
 PostgreSQL run inside the containers. Ports 3000 and 8000 must be free, or change them in `.env`.
 
 ```sh
-git clone <repository address>
-cd <repository folder>
+git clone https://github.com/yohanantoinette-dev/leavebook.git
+cd leavebook
 cp .env.example .env          # PowerShell: Copy-Item .env.example .env
 docker compose up --build --wait
 ```
@@ -70,10 +70,10 @@ the first start, the existing database keeps its old password, so reset it with 
 this `compose.yaml`. Docker Hub was not reachable on that machine, so `python:3.13-slim`, `node:22-slim` and
 `postgres:16-alpine` were replaced by local stand-ins with Python 3.13, Node 22 and PostgreSQL 16.
 
-With the official images, I built and started the app on a MacBook Pro (Apple silicon) with Docker Desktop on 17 December
-2026. All services started and I used the app in the browser. The first try on this Mac failed, see section 9.
+With the official images, I built and started the app on a MacBook Pro (Apple silicon, macOS 27.0.1) with Docker
+Desktop on 17 December 2026. All services started and I used the app in the browser. The first try on this Mac failed, see section 9.
 
-> **TO FILL before submitting:** macOS version, and the result of a run from a fresh clone.
+> **TO FILL before submitting:** the result of a run from a fresh clone.
 
 ## 3. Journey and rules
 
