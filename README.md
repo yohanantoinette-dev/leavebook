@@ -273,8 +273,20 @@ Final result: 19 of 19 passed.
 | # | Date | What I saw |
 |---|---|---|
 | Q21 | 17 December 2026 | As Ben I sent a request, as Priya I approved it. The "New" label was there when Ben signed in again and gone after opening the request |
+| Q4 | 19 to 20 December 2026 | Weekend dates and a request longer than the balance: a clear message each time, nothing sent |
+| Q7 | 19 to 20 December 2026 | Reject with an empty note: refused, asked for a reason, request still waiting |
+| Q8 | 19 to 20 December 2026 | Rejected with a note. As Amelia: "Rejected", Priya's name, the note, and her days back in the balance |
+| Q9 | 19 to 20 December 2026 | Priya saw that Amelia was away the same week and approved. Ben saw the approval and nothing about Amelia |
+| Q11 | 19 to 20 December 2026 | Ben cancelled a waiting request: shown as cancelled by him, and Priya saw that he cancelled it |
+| Q18 | 19 to 20 December 2026 | `docker compose down`, then `up --wait`: all requests still there after signing in again |
+| Q6, Q14 | 19 to 20 December 2026 | Amelia's request address opened as Daniel: "Request not found" |
+| Q10 | 19 to 20 December 2026 | Same request open in two tabs as Priya. Approved in one, rejected in the other: told it was already approved, nothing changed |
+| Q12 | 19 to 20 December 2026 | Sick leave for a past Friday accepted, the same date as annual leave refused |
+| Q15 | 19 to 20 December 2026 | Priya opening the request form was sent back to her team page |
+| Q17 | 19 to 20 December 2026 | Backend stopped: a readable error. Backend started again, Try again worked |
+| Database | 20 December 2026 | After Q9, the history table had the approval row with Priya Nair as the actor, and the request row was `approved` |
 
-> **TO FILL before submitting:** the other scenarios repeated by hand.
+All of them behaved as expected. No new defects were found by hand.
 
 | # | Scenario and starting point | Steps and test data | Expected | Actual | Result |
 |---|---|---|---|---|---|
