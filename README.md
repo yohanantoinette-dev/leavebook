@@ -160,7 +160,7 @@ Browser --> frontend (Next.js, port 3000) --/api/*--> backend (Django, port 8000
 
 ## 5. Initial plan (written before coding)
 
-Kept word for word from the [first commit](../../commits/main/README.md). What changed later is in section 6.
+Kept word for word from the [first commit](https://github.com/yohanantoinette-dev/leavebook/commits/main/README.md). What changed later is in section 6.
 
 ### Problem
 
@@ -348,7 +348,7 @@ After the last fix, every scenario was run again, not only the failed ones.
 ## 11. Tracker history and pull request
 
 The board is [TASKS.md](TASKS.md). It was created before any code and updated during the work, so its
-[commit history](../../commits/main/TASKS.md) shows the dated progress. Ideas that were not built are marked there.
+[commit history](https://github.com/yohanantoinette-dev/leavebook/commits/main/TASKS.md) shows the dated progress. Ideas that were not built are marked there.
 
 Task T9 was built on a branch, reviewed and merged in
 [pull request #1](https://github.com/yohanantoinette-dev/leavebook/pull/1).
