@@ -73,7 +73,8 @@ this `compose.yaml`. Docker Hub was not reachable on that machine, so `python:3.
 With the official images, I built and started the app on a MacBook Pro (Apple silicon, macOS 27.0.1) with Docker
 Desktop on 17 December 2026. All services started and I used the app in the browser. The first try on this Mac failed, see section 9.
 
-> **TO FILL before submitting:** the result of a run from a fresh clone.
+**Clean-checkout check:** on 21 December 2026 I cloned the repository from GitHub into a new folder on the same Mac and
+followed section 1 word for word. It started without changes and the demo accounts worked.
 
 ## 3. Journey and rules
 
@@ -356,7 +357,7 @@ Task T9 was built on a branch, reviewed and merged in
 
 | | |
 |---|---|
-| Time spent | **TO FILL:** your approximate hours, for example setup, review, testing, changes |
+| Time spent | About 7 hours over 16 to 21 December: setup and Docker on my Mac, reviewing and merging the pull request, manual testing, and the final checks |
 | Tool | Claude (Anthropic) |
 | What it did | Drafted the plan and rules, wrote the code, tests and this README, and ran the QA in section 8 on 16 December 2026. The commits dated 16 December 2026 contain its work, committed under my name |
-| What I checked and changed | Ran the app on my own computer and found that the backend did not start there (section 9). Raised annual leave from 20 to 22 days and removed unpaid leave (section 6). Opened and merged pull request #1 and tested its result by hand (Q21). **TO FILL:** anything else |
+| What I checked and changed | Ran the app on my own computer and found that the backend did not start there (section 9). Raised annual leave from 20 to 22 days and removed unpaid leave (section 6). Opened and merged pull request #1 and tested its result by hand (Q21). Repeated the main scenarios by hand and checked the saved data in the database (section 8), and did the clean-checkout check |

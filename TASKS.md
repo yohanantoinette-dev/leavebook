@@ -16,7 +16,7 @@ Status values: `planned`, `in progress`, `done`. This file is updated as work mo
 | T9 | Unread decisions (branch and pull request) | A returning employee notices a new decision | Marker appears after a decision, disappears once opened, survives sign-out | T8 | done |
 | T10 | Docker | One command starts everything | Works from a clean clone, data survives a restart | T5, T8 | done |
 | T11 | QA | Executed scenarios with evidence | Table filled in, defects fixed and retested | T10 | done |
-| T12 | Handover | README lets a reviewer run it unaided | Every instruction followed from a clean clone | T11 | in progress |
+| T12 | Handover | README lets a reviewer run it unaided | Every instruction followed from a clean clone | T11 | done |
 
 ## Ideas
 
